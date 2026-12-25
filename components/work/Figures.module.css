@@ -1,0 +1,32 @@
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  height: 100%;
+  min-height: inherit;
+  margin: 0;
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(18px, 2.6vw, 40px);
+  background: color-mix(in srgb, var(--bg) 88%, #fff);
+}
+
+.figures dt {
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.35;
+}
+
+.figures dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(44px, 7vw, 108px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
