@@ -1,11 +1,16 @@
-import Image from "next/image";
 import { Cta } from "@/components/Cta";
 import { Line, Logo } from "@/components/Icon";
+import { Shape } from "@/components/Shape";
+import { Portrait } from "@/components/visuals/Portrait";
 import { Signature } from "@/components/visuals/Signature";
+import { Stickers } from "@/components/visuals/Stickers";
 import type { Content } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const at = (seconds: number) => ({ "--at": `${seconds}s` }) as React.CSSProperties;
+
+/** Latin letters can move one by one. Arabic letters join, so the word stays whole. */
+const pieces = (word: string) => (/[\u0600-\u06ff]/.test(word) ? [word] : [...word]).map((c, i) => <i key={i} className="hero__letter">{c}</i>);
 
 export function Hero({ t }: { t: Content }) {
   const { hero, ui } = t;
@@ -25,20 +30,21 @@ export function Hero({ t }: { t: Content }) {
         <i />
         <i />
       </div>
+      <Shape name="orbit" className="hero__orbit" />
       <h1 className="hero__name">
-        <span className="hero__word">
-          <span>{t.first}</span>
-        </span>{" "}
-        <span className="hero__word">
-          <em>{t.last}</em>
+        <span className="sr-only">{`${t.first} ${t.last}`}</span>
+        <span className="hero__word hero__word--first" aria-hidden="true">
+          <span>{pieces(t.first)}</span>
+        </span>
+        <span className="hero__word hero__word--last" aria-hidden="true">
+          <em>{pieces(t.last)}</em>
         </span>
       </h1>
       <div className="hero__figure">
-        <div className="hero__person">
-          <Image src="/portrait/gerges.webp" width={1254} height={1164} alt={hero.alt} priority quality={88} sizes="(max-width: 900px) 120vw, 62vw" />
-        </div>
+        <Portrait alt={hero.alt} />
       </div>
       <Signature />
+      <Stickers />
       <div className="hero__side">
         <p className="hero__role hero__in" style={at(0.55)}>
           {hero.role}

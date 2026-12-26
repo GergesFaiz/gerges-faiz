@@ -4,6 +4,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
+import { field } from "@/lib/motion/field";
+import { finder } from "@/lib/motion/finder";
 import { hasMotion } from "@/lib/prefs";
 
 /** Everything that moves with the scroll or the pointer. The page is complete without it. */
@@ -11,7 +13,7 @@ export function Motion() {
   useEffect(() => {
     window.gfReady = true;
     const stops = [reveal(), activeRow()];
-    if (hasMotion()) stops.push(glow(), scrolling());
+    if (hasMotion()) stops.push(glow(), scrolling(), field(), finder());
     return () => stops.forEach((stop) => stop());
   }, []);
   return null;
@@ -28,14 +30,18 @@ function reveal() {
       }),
     { rootMargin: "0px 0px -8%" },
   );
-  document.querySelectorAll("[data-split], [data-row], .log li, .notes > div").forEach((el) => seen.observe(el));
+  document.querySelectorAll("[data-split], [data-row], [data-row-in], .log li, .notes > div").forEach((el) => seen.observe(el));
   return () => seen.disconnect();
 }
 
-/** The service under the pointer is lit. Without one, it is the row in the middle of the screen. */
+/** The service under the pointer is lit, and the points take its shape. Without a pointer, it is the row in the middle of the screen. */
 function activeRow() {
   const rows = [...document.querySelectorAll<HTMLElement>("[data-row]")];
-  const light = (row: Element) => rows.forEach((r) => r.toggleAttribute("data-active", r === row));
+  const stage = document.querySelector<HTMLElement>(".services__stage .shape")!;
+  const light = (row: Element) => {
+    rows.forEach((r) => r.toggleAttribute("data-active", r === row));
+    stage.dataset.shape = (row as HTMLElement).dataset.row;
+  };
   const middle = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && light(e.target)), { rootMargin: "-50% 0px -49%" });
   const enter = (e: PointerEvent) => e.pointerType === "mouse" && light(e.currentTarget as Element);
   rows.forEach((r) => {
@@ -48,7 +54,7 @@ function activeRow() {
   };
 }
 
-/** Cards hold a light that follows the pointer. */
+/** Cards hold a light that follows the pointer, and their picture leans towards it. */
 function glow() {
   const move = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -57,6 +63,8 @@ function glow() {
     const box = card.getBoundingClientRect();
     card.style.setProperty("--mx", `${e.clientX - box.left}px`);
     card.style.setProperty("--my", `${e.clientY - box.top}px`);
+    card.style.setProperty("--lean-x", `${(0.5 - (e.clientY - box.top) / box.height).toFixed(3)}`);
+    card.style.setProperty("--lean-y", `${((e.clientX - box.left) / box.width - 0.5).toFixed(3)}`);
   };
   addEventListener("pointermove", move, { passive: true });
   return () => removeEventListener("pointermove", move);
@@ -82,6 +90,25 @@ function scrolling() {
     gsap.to(last, { xPercent: 16 * flow, opacity: 0.25, ease: "none", scrollTrigger: leave });
     gsap.to(".hero__person", { yPercent: wide ? 9 : 5, ease: "none", scrollTrigger: leave });
     gsap.to(".hero__ring", { scale: 1.18, ease: "none", scrollTrigger: leave });
+    gsap.utils.toArray<HTMLElement>(".sticker").forEach((s, i) => gsap.to(s, { y: -60 - (i % 3) * 90, rotation: (i % 2 ? 1 : -1) * 14, ease: "none", scrollTrigger: leave }));
+
+    // --- Story: one step for each part of the way ---
+    const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
+    const story = document.querySelector<HTMLElement>(".story")!;
+    ScrollTrigger.create({
+      trigger: story,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: ({ progress }) => {
+        const now = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+        steps.forEach((s, i) => {
+          s.toggleAttribute("data-on", i === now);
+          s.toggleAttribute("data-past", i < now);
+        });
+        story.style.setProperty("--read", String(progress));
+        story.toggleAttribute("data-end", progress > 0.93);
+      },
+    });
 
     // --- Projects: a card steps back while the next one covers it ---
     if (wide) {
@@ -100,6 +127,15 @@ function scrolling() {
     gsap.utils.toArray<HTMLElement>("[data-band]").forEach((row) => {
       const [from, to] = Number(row.dataset.band) < 0 ? [0, -22] : [-24, -2];
       gsap.fromTo(row, { xPercent: from * flow }, { xPercent: to * flow, ease: "none", scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: 0.4 } });
+    });
+
+    const lean = gsap.quickTo(".band__row", "skewX", { duration: 0.5, ease: "power3" });
+    ScrollTrigger.create({ trigger: ".band", start: "top bottom", end: "bottom top", onUpdate: (s) => lean(gsap.utils.clamp(-14, 14, s.getVelocity() / -140) * flow), onLeave: () => lean(0), onLeaveBack: () => lean(0) });
+
+    // --- Figures count up to their value ---
+    gsap.utils.toArray<HTMLElement>(".board__figures dd").forEach((el) => {
+      const to = Number(el.textContent);
+      if (to) gsap.from({ n: 0 }, { n: 0, scrollTrigger: { trigger: el, start: "top 88%", once: true, onEnter: () => { const c = { n: 0 }; gsap.to(c, { n: to, duration: 1.6, ease: "power3.out", onUpdate: () => (el.textContent = String(Math.round(c.n))) }); } } });
     });
 
     // --- Journey: the two panels pass each other at their own pace ---
@@ -123,8 +159,17 @@ function scrolling() {
     { el: ".hero__name", by: -14 },
     { el: ".hero__light", by: 46 },
   ].map(({ el, by }) => ({ by, x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }), y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }) }));
+  const letters = [...hero.querySelectorAll<HTMLElement>(".hero__letter")];
+  const heavy = letters.map((l) => (l.closest("em") ? null : gsap.quickTo(l, "--heavy", { duration: 0.5, ease: "power3" })));
+  const high = letters.map((l) => gsap.quickTo(l, "y", { duration: 0.6, ease: "power3" }));
   const follow = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
+    letters.forEach((l, i) => {
+      const box = l.getBoundingClientRect();
+      const near = Math.exp(-(((e.clientX - box.left - box.width / 2) / (innerWidth * 0.09)) ** 2) - ((e.clientY - box.top - box.height / 2) / (innerHeight * 0.26)) ** 2);
+      heavy[i]?.(near);
+      high[i](near * box.height * -0.07);
+    });
     const dx = e.clientX / innerWidth - 0.5;
     const dy = e.clientY / innerHeight - 0.5;
     pull.forEach((p) => {

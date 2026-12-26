@@ -49,7 +49,7 @@ export function Footer({ t }: { t: Content }) {
           </span>
           <a href="#top">{t.ui.top}</a>
         </div>
-        <p className="footer__mark" aria-hidden="true">
+        <p className="footer__mark" data-shape="name" data-text={`${t.first} ${t.last}`} aria-hidden="true">
           {t.first} {t.last}
         </p>
       </div>

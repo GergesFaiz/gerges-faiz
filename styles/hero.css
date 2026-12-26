@@ -41,7 +41,7 @@ html:not([data-motion="full"]) .hero__ring i:last-child { rotate: -48deg; }
   white-space: nowrap;
 }
 .hero__word { display: block; }
-.hero__word:first-child { text-align: end; }
+.hero__word--first { text-align: end; }
 .hero__word > * { display: inline-block; }
 .hero__word em { font-size: 1.3em; line-height: 0.77; letter-spacing: -0.03em; translate: 0 -0.05em; }
 [dir="rtl"] .hero__name { font-size: min(12.6vw, 25svh); font-weight: 800; line-height: 1.2; top: 26svh; }
@@ -49,11 +49,13 @@ html:not([data-motion="full"]) .hero__ring i:last-child { rotate: -48deg; }
 
 /* --- Portrait --- */
 .hero__figure { position: absolute; left: 0; right: 0; top: 29.6svh; width: min(95svh, 66vw); margin-inline: auto; }
-.hero__person img {
-  width: 100%;
+.hero__person {
+  position: relative;
   mask-image: linear-gradient(#000 46%, transparent 86%), linear-gradient(90deg, transparent 4%, #000 24%, #000 76%, transparent 96%);
   mask-composite: intersect;
 }
+.hero__person img { width: 100%; }
+.hero__person canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 html[data-theme="dark"] .hero__person img { filter: drop-shadow(0 0 1px rgb(255 160 110 / 0.35)) contrast(1.03); }
 
 .signature { position: absolute; left: 0; right: 0; bottom: 6.6svh; width: min(420px, 46svh); margin-inline: auto; overflow: visible; pointer-events: none; }
@@ -71,15 +73,13 @@ html[data-theme="dark"] .hero__person img { filter: drop-shadow(0 0 1px rgb(255 
 
 /* --- Arrival --- */
 html[data-motion="full"] {
-  .hero__word:first-child > * { animation: from-middle 1.15s var(--out) 0.1s backwards; --from: 34%; }
-  .hero__word:last-child > * { animation: from-middle 1.15s var(--out) 0.1s backwards; --from: -34%; }
-  .hero__person { animation: rise 1.15s var(--out) 0.05s backwards; }
+  .hero__word--first > * { animation: from-middle 1.15s var(--out) 0.1s backwards; --from: 34%; }
+  .hero__word--last > * { animation: from-middle 1.15s var(--out) 0.1s backwards; --from: -34%; }
   .hero__in { animation: rise-soft 0.8s var(--out) var(--at) backwards; }
   .signature path { animation: pen var(--for) ease-in-out var(--at) backwards; }
 }
-html[data-intro="play"] :is(.hero__word > *, .hero__person, .hero__in, .signature path) { animation-play-state: paused; }
+html[data-intro="play"] :is(.hero__word > *, .hero__in, .signature path, .sticker__face) { animation-play-state: paused; }
 @keyframes from-middle { from { transform: translateX(calc(var(--from) * var(--flow))); opacity: 0; } }
-@keyframes rise { from { transform: translateY(9%) scale(1.04); opacity: 0; } }
 @keyframes rise-soft { from { transform: translateY(22px); opacity: 0; } }
 
 /* --- Phones and upright tablets --- */
@@ -87,11 +87,11 @@ html[data-intro="play"] :is(.hero__word > *, .hero__person, .hero__in, .signatur
   .hero { height: auto; min-height: 0; max-height: none; padding: 96px var(--gutter) 52px; text-align: center; display: grid; justify-items: center; }
   .hero__status { position: static; }
   .hero__name { position: static; display: flex; justify-content: center; column-gap: 0.2em; margin-block-start: max(12px, 3.6vw); font-size: min(17.4vw, 8.6rem); }
-  .hero__word:first-child { text-align: center; }
+  .hero__word--first { text-align: center; }
   .hero__word em { font-size: 1.24em; line-height: 0.8; }
   [dir="rtl"] .hero__name { font-size: min(18vw, 8.6rem); }
   .hero__figure { position: relative; top: auto; width: min(110vw, 720px); margin: -1vw calc(50% - 55vw) 0; }
-  .hero__person img { mask-image: linear-gradient(#000 48%, transparent 84%); }
+  .hero__person { mask-image: linear-gradient(#000 48%, transparent 84%); }
   .hero__ring { top: 190px; width: min(72vw, 460px); height: min(72vw, 460px); }
   .signature { position: relative; bottom: auto; width: min(64vw, 380px); margin-block-start: max(-39vw, -250px); }
   .hero__side { position: relative; z-index: 2; inset: auto; width: min(100%, 460px); margin-block-start: -38px; }

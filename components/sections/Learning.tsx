@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Line } from "@/components/Icon";
 import { Mark } from "@/components/Mark";
+import { Shape } from "@/components/Shape";
 import { Heading } from "@/components/Split";
 import type { Content } from "@/lib/content";
 import { hasMotion } from "@/lib/prefs";
@@ -45,8 +46,11 @@ export function Learning({ t, close }: { t: Content["learning"]; close: string }
   return (
     <section id="learning" className="learning wrap" aria-labelledby="learning-title">
       <header className="learning__head">
-        <p className="eyebrow">{t.label}</p>
-        <Heading id="learning-title" className="learning__title" title={t.title} />
+        <div>
+          <p className="eyebrow">{t.label}</p>
+          <Heading id="learning-title" className="title" title={t.title} />
+        </div>
+        <Shape name="fingerprint" />
       </header>
       <ol className="courses" onPointerMove={(e) => e.pointerType === "mouse" && move.current?.(e)} onPointerLeave={() => setOn(false)}>
         {t.list.map((c, i) => (

@@ -94,7 +94,6 @@ html[data-motion="full"]:not(.lenis) { scroll-behavior: smooth; }
 html[data-menu="open"], html[data-intro="play"] { overflow: hidden; }
 
 body {
-  background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.5 var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -176,23 +175,7 @@ html[data-motion="full"] [data-in] .split__word { transform: none; }
 .fold > * { min-height: 0; overflow: hidden; }
 [data-open] > .fold { grid-template-rows: 1fr; }
 
-/* --- Opening --- */
-.intro { display: none; }
-html[data-intro] .intro { display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; }
-.intro__half { position: absolute; inset: 0; background: var(--bg); will-change: transform; }
-.intro__half:nth-child(1) { clip-path: polygon(0 0, calc(50% - 25vh) 0, calc(50% + 25vh + 1px) 100%, 0 100%); }
-.intro__half:nth-child(2) { clip-path: polygon(calc(50% - 25vh - 1px) 0, 100% 0, 100% 100%, calc(50% + 25vh) 100%); }
-html[data-intro="open"] .intro__half { transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1); }
-html[data-intro="open"] .intro__half:nth-child(1) { transform: translateX(calc(-50% - 26vh)); }
-html[data-intro="open"] .intro__half:nth-child(2) { transform: translateX(calc(50% + 26vh)); }
-.intro__mark { position: absolute; left: 50%; top: 50%; width: clamp(150px, 15.5vw, 230px); translate: -50% -50%; overflow: visible; will-change: transform; }
-.intro__line { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: pen 1.15s var(--inout) calc(var(--i) * 0.28s) backwards, vanish 0.35s 1.6s forwards; }
-.intro__fill { fill: currentColor; animation: appear 0.5s var(--inout) calc(1.35s + var(--i) * 0.12s) backwards; }
-html[data-intro] .nav__brand .mark { visibility: hidden; }
-
 @keyframes pen { from { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } }
-@keyframes appear { from { opacity: 0; } }
-@keyframes vanish { to { opacity: 0; } }
 
 /* --- Changing language and theme --- */
 @media (prefers-reduced-motion: no-preference) {

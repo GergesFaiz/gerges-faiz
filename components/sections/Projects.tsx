@@ -21,7 +21,7 @@ export function Projects({ t }: { t: Content }) {
           </p>
           <h2 id="projects-title" className="title">
             <span className="sr-only">{title}</span>
-            <Split text={title} />
+            <Split laser text={title} />
           </h2>
         </div>
         <p className="projects__intro">{intro}</p>
@@ -54,7 +54,7 @@ export function Projects({ t }: { t: Content }) {
                   </span>
                 </a>
               </div>
-              <div className="project__visual">
+              <div className="project__visual" data-row-in>
                 <Visual project={p} t={t} />
               </div>
               <i className="project__shade" />

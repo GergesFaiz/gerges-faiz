@@ -1,4 +1,5 @@
 import { Cta } from "@/components/Cta";
+import { Shape } from "@/components/Shape";
 import type { Content } from "@/lib/content";
 
 export function Open({ t }: { t: Content }) {
@@ -30,6 +31,7 @@ export function Open({ t }: { t: Content }) {
           <p className="eyebrow">{o.logLabel}</p>
           <p className="log__year">{o.year}</p>
           <p className="fine">{o.logNote}</p>
+          <Shape name="pyramids" />
         </div>
         <ol>
           {o.log.map((entry) => (

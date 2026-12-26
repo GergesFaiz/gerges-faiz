@@ -4,11 +4,16 @@ import { useState } from "react";
 import { Cta } from "@/components/Cta";
 import { Line, Logo } from "@/components/Icon";
 import { Heading } from "@/components/Split";
+import { Receipt, type Order } from "@/components/visuals/Receipt";
 import type { Content } from "@/lib/content";
 import { contactMessage, site, whatsappLink } from "@/lib/site";
 
+const empty: Order = { name: "", email: "", about: "" };
+
 export function Contact({ t, newTab }: { t: Content["contact"]; newTab: string }) {
   const [missing, setMissing] = useState(false);
+  const [order, setOrder] = useState(empty);
+  const [sent, setSent] = useState(0);
   const f = t.form;
 
   const channels = [
@@ -18,16 +23,20 @@ export function Contact({ t, newTab }: { t: Content["contact"]; newTab: string }
     { label: "LinkedIn", value: site.linkedinName, href: site.linkedin, icon: <Logo name="linkedin" /> },
   ];
 
+  const write = (e: React.InputEvent<HTMLFormElement>) => {
+    const data = new FormData(e.currentTarget);
+    setOrder({ name: String(data.get("name")), email: String(data.get("email")), about: String(data.get("about")) });
+  };
+
   const send = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const value = (k: string) => String(data.get(k) ?? "");
-    if (!value("about").trim()) {
+    if (!order.about.trim()) {
       setMissing(true);
       e.currentTarget.querySelector("textarea")!.focus();
       return;
     }
-    window.open(whatsappLink(contactMessage(t.message, { name: value("name"), email: value("email"), about: value("about") })), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(contactMessage(t.message, order)), "_blank", "noopener,noreferrer");
+    setSent((n) => n + 1);
   };
 
   return (
@@ -40,28 +49,8 @@ export function Contact({ t, newTab }: { t: Content["contact"]; newTab: string }
         </div>
       </header>
       <div className="contact__body">
-        <div>
-          <p className="contact__hello">{t.hello}</p>
-          <ul className="channels">
-            {channels.map((c) => {
-              const web = c.href.startsWith("https");
-              return (
-                <li key={c.label}>
-                  <a href={c.href} {...(web && { target: "_blank", rel: "noopener noreferrer" })}>
-                    {c.icon}
-                    <span>
-                      <small>{c.label}</small>
-                      <bdi dir="ltr">{c.value}</bdi>
-                      {web && <span className="sr-only">, {newTab}</span>}
-                    </span>
-                    <Line name="out" size={16} className="channels__go" />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <form className="form" onSubmit={send} noValidate>
+        <Receipt t={t.receipt} order={order} sent={sent} />
+        <form className="form" onSubmit={send} onInput={write} noValidate>
           <label>
             {f.name}
             <input name="name" autoComplete="name" maxLength={80} placeholder={f.namePlaceholder} />
@@ -83,6 +72,25 @@ export function Contact({ t, newTab }: { t: Content["contact"]; newTab: string }
           <p className="form__note">{f.note}</p>
         </form>
       </div>
+      <p className="contact__hello">{t.hello}</p>
+      <ul className="channels">
+        {channels.map((c) => {
+          const web = c.href.startsWith("https");
+          return (
+            <li key={c.label}>
+              <a href={c.href} {...(web && { target: "_blank", rel: "noopener noreferrer" })}>
+                {c.icon}
+                <span>
+                  <small>{c.label}</small>
+                  <bdi dir="ltr">{c.value}</bdi>
+                  {web && <span className="sr-only">, {newTab}</span>}
+                </span>
+                <Line name="out" size={16} className="channels__go" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

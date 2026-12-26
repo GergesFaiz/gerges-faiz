@@ -8,6 +8,7 @@ import "@/styles/nav.css";
 import "@/styles/hero.css";
 import "@/styles/sections.css";
 import "@/styles/visuals.css";
+import "@/styles/play.css";
 
 export const viewport: Viewport = { themeColor: "#0b0b0c" };
 

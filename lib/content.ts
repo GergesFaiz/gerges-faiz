@@ -1,4 +1,5 @@
 import type { IconName } from "./icons";
+import type { ShapeName } from "./shapes";
 import type { Lang } from "./site";
 
 export type Tone = "signal" | "amber" | "teal" | "ivory";
@@ -29,8 +30,10 @@ export type Service = { title: string; body: string; points: string; tone: Tone;
 export type Side = { title: string; tone: Tone; icon: "server" | "devices" | "database" | "wrench"; tools: IconName[] };
 export type Job = { title: string; at: string; when: string; tone: Tone; points: string[] };
 export type Tool = { name: string; icon?: IconName; tag: string };
-/** `shots` are phone screens. Without `href` there is no link to the code. */
-export type Build = { title: string; tag: string; body: string; href?: string; shots?: (Picture & { alt: string })[] };
+/** `shape` is what the points turn into while it is open. `shots` are phone screens. Without `href` there is no link to the code. */
+export type Build = { title: string; shape: ShapeName; tag: string; body: string; href?: string; shots?: (Picture & { alt: string })[] };
+/** What one sale sets off, told in steps. `by` is what does the work. */
+export type Step = { shape: ShapeName; title: string; body: string; by: string };
 export type Course = { title: string; from: string; when: string; note: string; image?: Picture };
 
 export type Content = {
@@ -54,6 +57,7 @@ export type Content = {
     newTab: string;
   };
   hero: { status: string; role: string; intro: string; explore: string; cv: string; touch: string; alt: string };
+  story: { label: string; steps: Step[]; end: string };
   projects: { label: string; title: string; intro: string; list: Project[] };
   timsah: { heading: string; figures: { value: string; label: string }[]; modulesLabel: string; modules: string[]; flow: string[] };
   access: { heading: string; callers: Record<"none" | "cashier" | "owner", string>; hint: string };
@@ -84,6 +88,7 @@ export type Content = {
     email: string;
     whatsapp: string;
     form: { name: string; namePlaceholder: string; email: string; emailPlaceholder: string; about: string; aboutPlaceholder: string; send: string; note: string; needAbout: string };
+    receipt: { head: string; waiting: string; from: string; reply: string; order: string; total: string; value: string; thanks: string };
     message: { hello: string; iAm: string; emailIs: string };
     demo: string;
   };
@@ -125,12 +130,23 @@ const en: Content = {
   },
   hero: {
     status: "Open to meaningful work · Cairo, Egypt",
-    role: "Full Stack .NET Developer × Founder of NovIQ",
+    role: "Full Stack .NET Developer",
     intro: "I build business systems end to end: ASP.NET\u00a0Core behind, Flutter in front. Shops and a factory run their day on them.",
     explore: "Explore projects",
     cv: "Download CV",
     touch: "Get in touch",
     alt: "Portrait of Gerges Faiz in a black suit",
+  },
+  story: {
+    label: "What one sale sets off",
+    steps: [
+      { shape: "barcode", title: "It starts with a beep.", body: "The cashier scans one item. The app finds it in its own database, so it works even when the internet is down.", by: "Flutter · SQLite" },
+      { shape: "receipt", title: "The receipt is out.", body: "Price, discount and change are worked out, and the thermal printer does the rest.", by: "Thermal printing" },
+      { shape: "boxes", title: "The stock already knows.", body: "One less on the shelf. If it is running low, the owner sees it.", by: "Live stock count" },
+      { shape: "server", title: "The server hears about it.", body: "When the internet is back, the sale syncs. Every request is checked: who is asking, and what they may see.", by: "ASP.NET Core · PostgreSQL · JWT" },
+      { shape: "chart", title: "The owner sees the whole day.", body: "Sales, expenses and net profit, ready before the shop closes.", by: "Reports" },
+    ],
+    end: "I build every step of it.",
   },
   projects: {
     label: "Selected work",
@@ -347,14 +363,14 @@ const en: Content = {
     title: { plain: "More", accent: "work" },
     view: "View the code",
     list: [
-      { title: "Qiblaa", tag: "Flutter", body: "Quran, Hadith, prayer times, Azkar and radio, in Arabic and English.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "Qiblaa app: prayer times with evening and morning Azkar" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "Qiblaa app: search in the list of suras" }] },
-      { title: "Movies", tag: "Team", body: "Search films, watch trailers and keep a watch list that is saved to your account. In English and Arabic. Built in a team of four.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "Movies app: home screen with the latest films and a comedy row" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "Movies app: profile with five films in the watch list and 13 in the history" }] },
-      { title: "News App", tag: "Flutter", body: "News by category and by source, with search. The last stories stay on the phone for offline reading.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "News app: home screen with the General, Business and Sports categories" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "News app: entertainment stories from the chosen source" }] },
-      { title: "Evently", tag: "Flutter", body: "Add events with a date, a time and a type, search them and keep favourites. In English and Arabic, light and dark, with Google sign-in.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "Evently app: favourite events in Arabic, with an exhibition, a workshop and a meeting" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "Evently app: first screen, to choose the language and the theme" }] },
-      { title: "HumaVolve Shop", tag: "Bootcamp", body: "A shop app from a one-week bootcamp, built on the trainer’s starter project. Products load as you scroll, and a shared link opens the right one.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "HumaVolve Shop: products by category with search" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "HumaVolve Shop: a T-shirt page with colours, sizes and an add to cart button" }] },
-      { title: "E-Commerce App", tag: "Flutter", body: "Search, cart, wishlist, checkout and orders on a live API, with 54 unit and widget tests.", href: gh("e_commerce_app") },
-      { title: "Task Manager API", tag: "Back end", body: "A REST API with Spring Boot 3 and JWT, where each user sees only their own tasks. Tested, with Docker.", href: gh("task-manager-jwt-api") },
-      { title: "Solar System 3D", tag: "3D", body: "Turn and explore the planets as 3D models.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "Solar System app: Mercury as a 3D model" }] },
+      { title: "Qiblaa", shape: "compass", tag: "Flutter", body: "Quran, Hadith, prayer times, Azkar and radio, in Arabic and English.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "Qiblaa app: prayer times with evening and morning Azkar" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "Qiblaa app: search in the list of suras" }] },
+      { title: "Movies", shape: "clapper", tag: "Team", body: "Search films, watch trailers and keep a watch list that is saved to your account. In English and Arabic. Built in a team of four.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "Movies app: home screen with the latest films and a comedy row" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "Movies app: profile with five films in the watch list and 13 in the history" }] },
+      { title: "News App", shape: "news", tag: "Flutter", body: "News by category and by source, with search. The last stories stay on the phone for offline reading.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "News app: home screen with the General, Business and Sports categories" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "News app: entertainment stories from the chosen source" }] },
+      { title: "Evently", shape: "calendar", tag: "Flutter", body: "Add events with a date, a time and a type, search them and keep favourites. In English and Arabic, light and dark, with Google sign-in.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "Evently app: favourite events in Arabic, with an exhibition, a workshop and a meeting" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "Evently app: first screen, to choose the language and the theme" }] },
+      { title: "HumaVolve Shop", shape: "bag", tag: "Bootcamp", body: "A shop app from a one-week bootcamp, built on the trainer’s starter project. Products load as you scroll, and a shared link opens the right one.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "HumaVolve Shop: products by category with search" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "HumaVolve Shop: a T-shirt page with colours, sizes and an add to cart button" }] },
+      { title: "E-Commerce App", shape: "cart", tag: "Flutter", body: "Search, cart, wishlist, checkout and orders on a live API, with 54 unit and widget tests.", href: gh("e_commerce_app") },
+      { title: "Task Manager API", shape: "checklist", tag: "Back end", body: "A REST API with Spring Boot 3 and JWT, where each user sees only their own tasks. Tested, with Docker.", href: gh("task-manager-jwt-api") },
+      { title: "Solar System 3D", shape: "planet", tag: "3D", body: "Turn and explore the planets as 3D models.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "Solar System app: Mercury as a 3D model" }] },
     ],
   },
   learning: {
@@ -386,6 +402,7 @@ const en: Content = {
       note: "A message opens in WhatsApp, ready to send. This form keeps nothing.",
       needAbout: "Write a line about the project first.",
     },
+    receipt: { head: "New order", waiting: "Waiting for your first word", from: "From", reply: "Reply to", order: "Order", total: "Total", value: "1 working system", thanks: "Thank you, come again" },
     message: { hello: "Hi Gerges,", iAm: "I'm {name}.", emailIs: "My email: {email}" },
     demo: "Hi Gerges, I'd like to see a demo of {project}.",
   },
@@ -424,12 +441,23 @@ const ar: Content = {
   },
   hero: {
     status: "متاح لعمل له معنى · القاهرة، مصر",
-    role: "مطوّر Full Stack ‎.NET ومؤسّس NovIQ",
+    role: "مطوّر Full Stack ‎.NET",
     intro: "أبني أنظمة الأعمال من البداية إلى النهاية: ASP.NET\u00a0Core في الخلفية و Flutter في الواجهة. محلات ومصنع يديرون يومهم عليها.",
     explore: "شاهد المشاريع",
     cv: "حمّل السيرة",
     touch: "تواصل معي",
     alt: "صورة جرجس فايز ببدلة سوداء",
+  },
+  story: {
+    label: "ماذا يحدث بعد بيعة واحدة",
+    steps: [
+      { shape: "barcode", title: "كل شيء يبدأ بصوت «بيب».", body: "يقرأ الكاشير باركود صنف واحد. يجده التطبيق في قاعدة بياناته على الجهاز، فيعمل حتى لو انقطع الإنترنت.", by: "Flutter · SQLite" },
+      { shape: "receipt", title: "الفاتورة خرجت.", body: "يُحسب السعر والخصم والباقي، والطابعة الحرارية تكمل المهمة.", by: "طباعة حرارية" },
+      { shape: "boxes", title: "والمخزون عرف.", body: "نقص صنف من الرف. ولو أوشك على النفاد يراه صاحب المحل.", by: "جرد لحظي" },
+      { shape: "server", title: "ثم يصل الخبر إلى السيرفر.", body: "عند عودة الإنترنت تتزامن البيعة. وكل طلب يُفحص: من يسأل، وما المسموح له؟", by: "ASP.NET Core · PostgreSQL · JWT" },
+      { shape: "chart", title: "وصاحب المحل يرى يومه كاملًا.", body: "المبيعات والمصروفات وصافي الربح، جاهزة قبل أن يُغلق المحل.", by: "التقارير" },
+    ],
+    end: "وأنا أبني كل خطوة منها.",
   },
   projects: {
     label: "أعمال مختارة",
@@ -646,14 +674,14 @@ const ar: Content = {
     title: { plain: "أعمال", accent: "أخرى" },
     view: "شاهد الكود",
     list: [
-      { title: "قبلة", tag: "Flutter", body: "قرآن وحديث ومواقيت صلاة وأذكار وراديو، بالعربية والإنجليزية.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "تطبيق قبلة: مواقيت الصلاة وأذكار الصباح والمساء" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "تطبيق قبلة: البحث في قائمة السور" }] },
-      { title: "Movies", tag: "فريق", body: "ابحث عن الأفلام وشاهد إعلاناتها واحفظ قائمتك في حسابك. بالعربية والإنجليزية. بناه فريق من أربعة.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "تطبيق Movies: الشاشة الرئيسية بأحدث الأفلام وصف للكوميديا" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "تطبيق Movies: الحساب وفيه خمسة أفلام في القائمة و13 في السجل" }] },
-      { title: "تطبيق الأخبار", tag: "Flutter", body: "أخبار حسب القسم والمصدر، مع بحث. وتبقى آخر الأخبار على الهاتف للقراءة بلا إنترنت.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "تطبيق الأخبار: الشاشة الرئيسية بأقسام العام والأعمال والرياضة" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "تطبيق الأخبار: أخبار الترفيه من المصدر المختار" }] },
-      { title: "Evently", tag: "Flutter", body: "أضف أحداثك بالتاريخ والوقت والنوع، وابحث فيها واحفظ المفضّل منها. بالعربية والإنجليزية، فاتح وداكن، مع الدخول بحساب Google.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "تطبيق Evently: الأحداث المفضّلة بالعربية، معرض وورشة واجتماع" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "تطبيق Evently: الشاشة الأولى لاختيار اللغة والمظهر" }] },
-      { title: "متجر HumaVolve", tag: "تدريب", body: "تطبيق متجر من تدريب لمدة أسبوع، مبني على مشروع البداية من المدرّب. تظهر المنتجات تباعًا مع التمرير، والرابط المشارَك يفتح المنتج نفسه.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "متجر HumaVolve: المنتجات حسب القسم مع البحث" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "متجر HumaVolve: صفحة تيشيرت بالألوان والمقاسات وزر الإضافة إلى السلة" }] },
-      { title: "تطبيق تسوّق", tag: "Flutter", body: "بحث وسلة ومفضّلة ودفع وطلبات على API حقيقي، مع 54 اختبارًا.", href: gh("e_commerce_app") },
-      { title: "API لإدارة المهام", tag: "خلفية", body: "واجهة REST بـ Spring Boot 3 و JWT، يرى فيها كل مستخدم مهامه فقط. لها اختبارات وتعمل على Docker.", href: gh("task-manager-jwt-api") },
-      { title: "المجموعة الشمسية 3D", tag: "3D", body: "لفّ الكواكب واستكشفها كمجسّمات ثلاثية الأبعاد.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "تطبيق المجموعة الشمسية: كوكب عطارد كمجسّم ثلاثي الأبعاد" }] },
+      { title: "قبلة", shape: "compass", tag: "Flutter", body: "قرآن وحديث ومواقيت صلاة وأذكار وراديو، بالعربية والإنجليزية.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "تطبيق قبلة: مواقيت الصلاة وأذكار الصباح والمساء" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "تطبيق قبلة: البحث في قائمة السور" }] },
+      { title: "Movies", shape: "clapper", tag: "فريق", body: "ابحث عن الأفلام وشاهد إعلاناتها واحفظ قائمتك في حسابك. بالعربية والإنجليزية. بناه فريق من أربعة.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "تطبيق Movies: الشاشة الرئيسية بأحدث الأفلام وصف للكوميديا" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "تطبيق Movies: الحساب وفيه خمسة أفلام في القائمة و13 في السجل" }] },
+      { title: "تطبيق الأخبار", shape: "news", tag: "Flutter", body: "أخبار حسب القسم والمصدر، مع بحث. وتبقى آخر الأخبار على الهاتف للقراءة بلا إنترنت.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "تطبيق الأخبار: الشاشة الرئيسية بأقسام العام والأعمال والرياضة" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "تطبيق الأخبار: أخبار الترفيه من المصدر المختار" }] },
+      { title: "Evently", shape: "calendar", tag: "Flutter", body: "أضف أحداثك بالتاريخ والوقت والنوع، وابحث فيها واحفظ المفضّل منها. بالعربية والإنجليزية، فاتح وداكن، مع الدخول بحساب Google.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "تطبيق Evently: الأحداث المفضّلة بالعربية، معرض وورشة واجتماع" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "تطبيق Evently: الشاشة الأولى لاختيار اللغة والمظهر" }] },
+      { title: "متجر HumaVolve", shape: "bag", tag: "تدريب", body: "تطبيق متجر من تدريب لمدة أسبوع، مبني على مشروع البداية من المدرّب. تظهر المنتجات تباعًا مع التمرير، والرابط المشارَك يفتح المنتج نفسه.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "متجر HumaVolve: المنتجات حسب القسم مع البحث" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "متجر HumaVolve: صفحة تيشيرت بالألوان والمقاسات وزر الإضافة إلى السلة" }] },
+      { title: "تطبيق تسوّق", shape: "cart", tag: "Flutter", body: "بحث وسلة ومفضّلة ودفع وطلبات على API حقيقي، مع 54 اختبارًا.", href: gh("e_commerce_app") },
+      { title: "API لإدارة المهام", shape: "checklist", tag: "خلفية", body: "واجهة REST بـ Spring Boot 3 و JWT، يرى فيها كل مستخدم مهامه فقط. لها اختبارات وتعمل على Docker.", href: gh("task-manager-jwt-api") },
+      { title: "المجموعة الشمسية 3D", shape: "planet", tag: "3D", body: "لفّ الكواكب واستكشفها كمجسّمات ثلاثية الأبعاد.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "تطبيق المجموعة الشمسية: كوكب عطارد كمجسّم ثلاثي الأبعاد" }] },
     ],
   },
   learning: {
@@ -685,6 +713,7 @@ const ar: Content = {
       note: "تفتح رسالة على واتساب جاهزة للإرسال. النموذج لا يحفظ شيئًا.",
       needAbout: "اكتب سطرًا عن المشروع أولًا.",
     },
+    receipt: { head: "طلب جديد", waiting: "في انتظار أول كلمة منك", from: "من", reply: "الرد على", order: "الطلب", total: "الإجمالي", value: "نظام واحد يعمل", thanks: "شكرًا لزيارتك" },
     message: { hello: "أهلًا جرجس،", iAm: "أنا {name}.", emailIs: "بريدي: {email}" },
     demo: "أهلًا جرجس، أحب أن أشاهد عرضًا لـ {project}.",
   },

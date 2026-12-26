@@ -11,6 +11,7 @@ import { More } from "./sections/More";
 import { Open } from "./sections/Open";
 import { Projects } from "./sections/Projects";
 import { Services } from "./sections/Services";
+import { Story } from "./sections/Story";
 import { Intro } from "./Intro";
 import { Motion } from "./Motion";
 import { Nav } from "./Nav";
@@ -23,6 +24,7 @@ export function Home({ lang }: { lang: Lang }) {
       <Nav lang={lang} name={`${t.first} ${t.last}`} items={t.nav} ui={t.ui} />
       <main>
         <Hero t={t} />
+        <Story t={t.story} />
         <Projects t={t} />
         <About t={t} />
         <Band rows={t.band} />

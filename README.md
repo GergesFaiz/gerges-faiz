@@ -25,11 +25,15 @@ Then open http://localhost:3000. For the production version: `npm run build`, th
 | Certificates | `public/certificates/` |
 | CV | `public/Gerges-Faiz-CV.pdf` |
 | Image shown when the link is shared | `public/og.jpg` (1200 × 630) |
+| Shapes made of points | `lib/shapes.ts` |
+| Things stuck around the portrait | `components/visuals/Stickers.tsx` |
 | Colours and spacing | the top of `styles/base.css` |
 
 A project card takes one screenshot (`shot`), a few with a button for each (`screens`), or a drawn panel. See `visual` in `lib/content.ts`.
 
 ## Motion
+
+One cloud of points runs behind the whole page (`lib/motion/field.ts`, WebGL 2). Where an element has `data-shape`, the points gather there into that shape; between shapes they drift as dust. A slow computer gets fewer points by itself, and without motion each shape is drawn once and stays still.
 
 The page follows the "reduce motion" setting of the device. A visitor can change it under the theme button, and `/?motion=full` or `/?motion=calm` sets it once and remembers it. The opening plays once per visit.
 

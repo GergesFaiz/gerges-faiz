@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Line } from "@/components/Icon";
+import { Shape } from "@/components/Shape";
 import { Heading } from "@/components/Split";
 import type { Content } from "@/lib/content";
 
@@ -13,6 +14,7 @@ export function More({ t, newTab }: { t: Content["more"]; newTab: string }) {
       <div className="more__head">
         <p className="eyebrow">{t.label}</p>
         <Heading id="more-title" className="title title--small" title={t.title} />
+        <Shape name={t.list[open]?.shape ?? "logo"} />
       </div>
       <div>
         {t.list.map((b, i) => (
