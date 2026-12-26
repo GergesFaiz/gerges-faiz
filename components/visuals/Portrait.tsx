@@ -93,9 +93,14 @@ function lens(canvas: HTMLCanvasElement, photo: HTMLImageElement, hero: HTMLElem
   const state = { line: 1.2, band: -1, radius: 0, x: 0, y: 0 };
   const phone = innerWidth < 900;
   const full = phone ? 74 : 118;
+  let opened: MutationObserver | undefined;
   if (page.dataset.intro === "play") {
     state.line = 0;
-    gsap.to(state, { line: 1.2, duration: 2.1, delay: Math.max(0, 1.85 - performance.now() / 1000), ease: "power1.inOut" });
+    opened = new MutationObserver(() => {
+      opened?.disconnect();
+      gsap.to(state, { line: 1.2, duration: 2.1, delay: 0.1, ease: "power1.inOut" });
+    });
+    opened.observe(page, { attributeFilter: ["data-intro"] });
   }
   const band = gsap.fromTo(state, { band: -0.1 }, { band: 1.15, duration: 2.6, ease: "sine.inOut", delay: 5, repeat: -1, repeatDelay: 6 });
   const near = (e: PointerEvent) => {
@@ -148,6 +153,7 @@ function lens(canvas: HTMLCanvasElement, photo: HTMLImageElement, hero: HTMLElem
     gsap.killTweensOf(state);
     band.kill();
     watch.disconnect();
+    opened?.disconnect();
     hero.removeEventListener("pointermove", near);
     hero.removeEventListener("pointerdown", near);
     hero.removeEventListener("pointerleave", far);
