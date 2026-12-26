@@ -1,16 +1,49 @@
-# Gerges Faiz — portfolio
+# Gerges Faiz: portfolio
 
-Personal portfolio site for Gerges Faiz, Flutter developer. One self-contained `index.html` (inline CSS and JS, English/Arabic toggle).
+One page in English (`/`) and Arabic (`/ar`). Next.js 16, React 19, TypeScript, GSAP and Lenis.
 
 Live: https://gerges-faiz.vercel.app
 
-## How to edit
+## Run
 
-1. Edit `index.html` (open it in a browser to preview locally).
-2. Commit: `git commit -am "Describe the change"`
-3. Push: `git push`
+```powershell
+npm install
+npm run dev
+```
 
-Every push to `main` deploys to production on Vercel automatically (project `gerges-faiz`).
+Then open http://localhost:3000. For the production version: `npm run build`, then `npm start`.
 
-Local copy: `D:\Flutter_apps\gerges-faiz-site`.
-Pushes to any other branch get a preview deployment instead.
+## Change something
+
+| What | Where |
+| --- | --- |
+| All text, in both languages | `lib/content.ts` |
+| Email, phone, GitHub, LinkedIn, CV path | `lib/site.ts` |
+| Portrait | `public/portrait/gerges.webp` (transparent background) |
+| Project screenshots | `public/work/` |
+| Phone screens in More work | `public/apps/` |
+| Certificates | `public/certificates/` |
+| CV | `public/Gerges-Faiz-CV.pdf` |
+| Image shown when the link is shared | `public/og.jpg` (1200 × 630) |
+| Colours and spacing | the top of `styles/base.css` |
+
+A project card takes one screenshot (`shot`), a few with a button for each (`screens`), or a drawn panel. See `visual` in `lib/content.ts`.
+
+## Motion
+
+The page follows the "reduce motion" setting of the device. A visitor can change it under the theme button, and `/?motion=full` or `/?motion=calm` sets it once and remembers it. The opening plays once per visit.
+
+## Publishing
+
+Every push to `main` goes live on Vercel (project `gerges-faiz`). A push to any other branch gets a preview address.
+
+Shared links use the Vercel address by themselves. With a domain of its own, set `NEXT_PUBLIC_SITE_URL` to it.
+
+## Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
