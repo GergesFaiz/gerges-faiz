@@ -22,6 +22,7 @@ Then open http://localhost:3000. For the production version: `npm run build`, th
 | Portrait | `public/portrait/gerges.webp` (transparent background) |
 | Project screenshots | `public/work/` |
 | Phone screens in More work | `public/apps/` |
+| Showcase picture of each project (Overview button and More work) | `public/showcase/` |
 | Certificates | `public/certificates/` |
 | CV | `public/Gerges-Faiz-CV.pdf` |
 | Image shown when the link is shared | `public/og.jpg` (1200 × 630) |

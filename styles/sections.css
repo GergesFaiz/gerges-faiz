@@ -203,6 +203,8 @@ html[data-motion="full"] .tools li { animation: rise-soft 0.5s var(--out) calc(v
 .answer[data-open] .answer__sign { rotate: 45deg; background: var(--signal); border-color: var(--signal); color: #0b0b0c; }
 .answer__body { display: grid; grid-template-columns: 1fr auto; gap: 28px; }
 .answer .fold p { max-width: 34em; color: var(--ink-2); }
+.answer__cover { grid-column: 1 / -1; grid-row: 2; width: 100%; height: auto; margin-block-end: 44px; border-radius: 14px; border: 1px solid var(--hair-2); box-shadow: var(--shadow); }
+.pair .board { width: 100%; max-height: none; }
 .phones { display: flex; gap: 14px; padding-block: 4px 52px; }
 .phones img { width: 142px; aspect-ratio: 142 / 298; object-fit: cover; object-position: top; border: 3px solid #26262a; border-radius: 20px; box-shadow: 0 12px 20px -14px #000000a6; }
 .phones img:nth-child(2) { margin-block-start: 22px; margin-block-end: -22px; }

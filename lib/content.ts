@@ -21,6 +21,8 @@ export type Project = {
   tone: Tone;
   /** `shot` shows a screenshot, `screens` a few of them with a button for each. `figures` and `access` are drawn from the real numbers and rules of the project. */
   visual: { type: "shot"; src: string; width: number; height: number; alt: string } | { type: "screens"; label: string; list: Screen[] } | { type: "figures" } | { type: "access" };
+  /** A project picture shown first, with a button to switch to the drawn panel (`figures` or `access`). `panel` is the word on the panel's button. */
+  cover?: Screen & { label: string; panel: string };
   /** Without a link the button asks for a demo on WhatsApp. */
   link?: string;
   action: string;
@@ -31,7 +33,7 @@ export type Side = { title: string; tone: Tone; icon: "server" | "devices" | "da
 export type Job = { title: string; at: string; when: string; tone: Tone; points: string[] };
 export type Tool = { name: string; icon?: IconName; tag: string };
 /** `shape` is what the points turn into while it is open. `shots` are phone screens. Without `href` there is no link to the code. */
-export type Build = { title: string; shape: ShapeName; tag: string; body: string; href?: string; shots?: (Picture & { alt: string })[] };
+export type Build = { title: string; shape: ShapeName; tag: string; body: string; href?: string; shots?: (Picture & { alt: string })[]; cover?: Picture & { alt: string } };
 /** What one sale sets off, told in steps. `by` is what does the work. */
 export type Step = { shape: ShapeName; title: string; body: string; by: string };
 export type Course = { title: string; from: string; when: string; note: string; image?: Picture };
@@ -164,6 +166,7 @@ const en: Content = {
           type: "screens",
           label: "Fatorgi screens",
           list: [
+            { name: "Overview", src: "/showcase/fatorgi.webp", width: 1920, height: 1080, alt: "Fatorgi overview: the sales screen with a cart and total, the receipt, the stock list and the monthly report" },
             { name: "Till", src: "/work/fatorgi-1.webp", width: 1920, height: 1080, alt: "Fatorgi sales screen with product tiles, a cart of five items and a total of 271 pounds" },
             { name: "Receipt", src: "/work/fatorgi-2.webp", width: 1920, height: 1080, alt: "Fatorgi after a sale: the bill is saved, with the change and buttons to print or share it" },
             { name: "Stock", src: "/work/fatorgi-3.webp", width: 1920, height: 1080, alt: "Fatorgi product list with prices, what is left of each and a low stock filter" },
@@ -182,6 +185,7 @@ const en: Content = {
         stack: [".NET 9", "ASP.NET Core", "EF Core", "PostgreSQL", "Flutter", "xUnit"],
         tone: "signal",
         visual: { type: "figures" },
+        cover: { name: "Overview", panel: "In numbers", label: "Timsah ERP views", src: "/showcase/timsah.webp", width: 1920, height: 1080, alt: "Timsah ERP dashboard in Arabic with sales, stock and treasury, shown with sample data" },
         action: "Ask for a demo",
       },
       {
@@ -192,6 +196,7 @@ const en: Content = {
         stack: [".NET 10", "ASP.NET Core", "PostgreSQL", "JWT", "Docker"],
         tone: "teal",
         visual: { type: "access" },
+        cover: { name: "Overview", panel: "Try the API", label: "Fatorgi Server views", src: "/showcase/fatorgiserver.webp", width: 1920, height: 1080, alt: "Fatorgi Server overview: its real API routes, a signed license and the subscription flow" },
         action: "Ask for a demo",
       },
       {
@@ -201,7 +206,14 @@ const en: Content = {
         body: "An offline till delivered to a stationery shop: sales, purchases, returns, expenses, the cash drawer and daily reports.",
         stack: ["Flutter", "SQLite", "Thermal printing", "Inno Setup"],
         tone: "amber",
-        visual: { type: "shot", src: "/work/library-1.webp", width: 1266, height: 683, alt: "Library Cashier sales screen in Arabic with a cart, a discount and the total" },
+        visual: {
+          type: "screens",
+          label: "Library Cashier screens",
+          list: [
+            { name: "Overview", src: "/showcase/library.webp", width: 1920, height: 1080, alt: "Library Cashier overview built around its real sales screen" },
+            { name: "Till", src: "/work/library-1.webp", width: 1266, height: 683, alt: "Library Cashier sales screen in Arabic with a cart, a discount and the total" },
+          ],
+        },
         action: "Ask for a demo",
       },
     ],
@@ -363,14 +375,23 @@ const en: Content = {
     title: { plain: "More", accent: "work" },
     view: "View the code",
     list: [
-      { title: "Qiblaa", shape: "compass", tag: "Flutter", body: "Quran, Hadith, prayer times, Azkar and radio, in Arabic and English.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "Qiblaa app: prayer times with evening and morning Azkar" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "Qiblaa app: search in the list of suras" }] },
-      { title: "Movies", shape: "clapper", tag: "Team", body: "Search films, watch trailers and keep a watch list that is saved to your account. In English and Arabic. Built in a team of four.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "Movies app: home screen with the latest films and a comedy row" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "Movies app: profile with five films in the watch list and 13 in the history" }] },
-      { title: "News App", shape: "news", tag: "Flutter", body: "News by category, with each category's sources as tabs, and a search that loads more stories as you scroll. Light and dark, in English and Arabic.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "News app: home screen with the General, Business and Sports categories" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "News app: entertainment stories from the chosen source" }] },
-      { title: "Evently", shape: "calendar", tag: "Flutter", body: "Add events with a date, a time and a type, search them and keep favourites. In English and Arabic, light and dark, with Google sign-in.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "Evently app: favourite events in Arabic, with an exhibition, a workshop and a meeting" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "Evently app: first screen, to choose the language and the theme" }] },
+      { title: "Qiblaa", shape: "compass", tag: "Flutter", cover: { src: "/showcase/qiblaa.webp", width: 1920, height: 1080, alt: "Qiblaa overview: suras with search, Hadith, the tasbeeh counter, radio and Azkar" }, body: "Quran, Hadith, prayer times, Azkar and radio, in Arabic and English.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "Qiblaa app: prayer times with evening and morning Azkar" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "Qiblaa app: search in the list of suras" }] },
+      { title: "Movies", shape: "clapper", tag: "Team", cover: { src: "/showcase/movies.webp", width: 1920, height: 1080, alt: "Movies overview: home with films by genre, a film page with trailer and cast, and the watch list" }, body: "Search films, watch trailers and keep a watch list that is saved to your account. In English and Arabic. Built in a team of four.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "Movies app: home screen with the latest films and a comedy row" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "Movies app: profile with five films in the watch list and 13 in the history" }] },
+      { title: "News App", shape: "news", tag: "Flutter", cover: { src: "/showcase/news.webp", width: 1920, height: 1080, alt: "News App overview: categories, sources as tabs, and search" }, body: "News by category, with each category's sources as tabs, and a search that loads more stories as you scroll. Light and dark, in English and Arabic.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "News app: home screen with the General, Business and Sports categories" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "News app: entertainment stories from the chosen source" }] },
+      { title: "Evently", shape: "calendar", tag: "Flutter", cover: { src: "/showcase/momento.webp", width: 1920, height: 1080, alt: "Evently overview: onboarding, language and theme choice, and the events screen" }, body: "Add events with a date, a time and a type, search them and keep favourites. In English and Arabic, light and dark, with Google sign-in.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "Evently app: favourite events in Arabic, with an exhibition, a workshop and a meeting" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "Evently app: first screen, to choose the language and the theme" }] },
       { title: "HumaVolve Shop", shape: "bag", tag: "Bootcamp", body: "A shop app from a one-week bootcamp, built on the trainer’s starter project. Products load as you scroll, and a shared link opens the right one.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "HumaVolve Shop: products by category with search" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "HumaVolve Shop: a T-shirt page with colours, sizes and an add to cart button" }] },
-      { title: "E-Commerce App", shape: "cart", tag: "Flutter", body: "Search, cart, wishlist, checkout and orders on a live API, with unit and widget tests.", href: gh("e_commerce_app") },
-      { title: "Task Manager API", shape: "checklist", tag: "Back end", body: "A REST API with Spring Boot 3 and JWT, where each user sees only their own tasks. Tested, with Docker.", href: gh("task-manager-jwt-api") },
-      { title: "Solar System 3D", shape: "planet", tag: "3D", body: "Turn and explore the planets as 3D models.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "Solar System app: Mercury as a 3D model" }] },
+      { title: "E-Commerce App", shape: "cart", tag: "Flutter", cover: { src: "/showcase/ecommerce.webp", width: 1920, height: 1080, alt: "E-Commerce App overview with real categories and products from its API" }, body: "Search, cart, wishlist, checkout and orders on a live API, with unit and widget tests.", href: gh("e_commerce_app") },
+      { title: "Task Manager API", shape: "checklist", tag: "Back end", cover: { src: "/showcase/taskapi.webp", width: 1920, height: 1080, alt: "Task Manager API overview: its endpoints, a JWT login and the CI pipeline" }, body: "A REST API with Spring Boot 3 and JWT, where each user sees only their own tasks. Tested, with Docker.", href: gh("task-manager-jwt-api") },
+      { title: "Solar System 3D", shape: "planet", tag: "3D", cover: { src: "/showcase/solar.webp", width: 1920, height: 1080, alt: "Solar System 3D overview: a planet as a 3D model with its facts" }, body: "Turn and explore the planets as 3D models.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "Solar System app: Mercury as a 3D model" }] },
+      { title: "Islami", shape: "compass", tag: "Flutter", body: "The first version of the Islamic app: 114 suras, Hadith and a tasbeeh counter, light and dark, in Arabic and English.", href: gh("islami"), cover: { src: "/showcase/islami.webp", width: 1920, height: 1080, alt: "Islami overview: the Quran, Hadith and the tasbeeh counter" } },
+      { title: "Today News", shape: "news", tag: "Flutter", body: "The first news app, from a Figma design: six categories, the latest stories with their source and time, and search.", href: gh("today_news_app"), cover: { src: "/showcase/todaynews.webp", width: 1920, height: 1080, alt: "Today News overview: category cards and the latest stories" } },
+      { title: "Online Exam", shape: "checklist", tag: "Flutter", body: "Ten multiple-choice questions per exam from the Open Trivia API, four subjects, a pass or fail result, and past exams saved on the phone.", href: gh("online_exam_app"), cover: { src: "/showcase/exam.webp", width: 1920, height: 1080, alt: "Online Exam overview: a question, the result and the exam history" } },
+      { title: "ToDo", shape: "checklist", tag: "Firebase", body: "A task app on Firebase: a date strip, a screen that saves new tasks to Firestore, and slide to delete or share.", href: gh("todo"), cover: { src: "/showcase/todo.webp", width: 1920, height: 1080, alt: "ToDo overview: the date strip, the add task screen and a task slid open" } },
+      { title: "Talker", shape: "devices", tag: "UI", body: "A chat screen in the style of messaging apps, built from small reusable widgets.", href: gh("talker"), cover: { src: "/showcase/talker.webp", width: 1920, height: 1080, alt: "Talker overview: a chat screen with text and photo messages" } },
+      { title: "Currency Converter", shape: "chart", tag: "Practice", body: "Saudi riyal to US dollar and back at a fixed rate, with Material 3.", href: gh("currency_converter"), cover: { src: "/showcase/currency.webp", width: 1920, height: 1080, alt: "Currency Converter overview: riyal and dollar fields with the result" } },
+      { title: "Calculator", shape: "till", tag: "Practice", body: "Add, subtract, multiply and divide, built from one reusable button.", href: gh("-Flutter-Calculator-App-Clean-Modular-UI"), cover: { src: "/showcase/calculator.webp", width: 1920, height: 1080, alt: "Calculator overview: the display and the keypad" } },
+      { title: "XO Game", shape: "gears", tag: "Practice", body: "Two named players, the turn highlighted, ten points for each win, and draws.", href: gh("-XO-Game-with-Login-Scoring-Flutter-Dart"), cover: { src: "/showcase/xo.webp", width: 1920, height: 1080, alt: "XO Game overview: the player names, the board and the scores" } },
+      { title: "View Scroller", shape: "devices", tag: "Practice", body: "Nine pictures with next and back buttons that loop around.", href: gh("ViewScroller"), cover: { src: "/showcase/viewscroller.webp", width: 1920, height: 1080, alt: "View Scroller overview: a picture with next and back buttons" } },
     ],
   },
   learning: {
@@ -475,6 +496,7 @@ const ar: Content = {
           type: "screens",
           label: "شاشات فاتورجي",
           list: [
+            { name: "نظرة عامة", src: "/showcase/fatorgi.webp", width: 1920, height: 1080, alt: "نظرة عامة على فاتورجي: شاشة البيع بالسلة والإجمالي والفاتورة وقائمة المخزون والتقرير الشهري" },
             { name: "البيع", src: "/work/fatorgi-1.webp", width: 1920, height: 1080, alt: "شاشة البيع في فاتورجي: المنتجات وسلة من خمسة أصناف وإجمالي 271 جنيهًا" },
             { name: "الفاتورة", src: "/work/fatorgi-2.webp", width: 1920, height: 1080, alt: "فاتورجي بعد البيع: الفاتورة محفوظة والباقي للعميل مع أزرار الطباعة والمشاركة" },
             { name: "المخزون", src: "/work/fatorgi-3.webp", width: 1920, height: 1080, alt: "قائمة المنتجات في فاتورجي بالأسعار والمتبقي من كل صنف وفلتر للناقص" },
@@ -493,6 +515,7 @@ const ar: Content = {
         stack: [".NET 9", "ASP.NET Core", "EF Core", "PostgreSQL", "Flutter", "xUnit"],
         tone: "signal",
         visual: { type: "figures" },
+        cover: { name: "نظرة عامة", panel: "بالأرقام", label: "شاشات تمساح ERP", src: "/showcase/timsah.webp", width: 1920, height: 1080, alt: "لوحة تحكم تمساح ERP بالعربي فيها المبيعات والمخزون والخزنة، ببيانات تجريبية" },
         action: "اطلب عرضًا",
       },
       {
@@ -503,6 +526,7 @@ const ar: Content = {
         stack: [".NET 10", "ASP.NET Core", "PostgreSQL", "JWT", "Docker"],
         tone: "teal",
         visual: { type: "access" },
+        cover: { name: "نظرة عامة", panel: "جرّب الـ API", label: "شاشات سيرفر فاتورجي", src: "/showcase/fatorgiserver.webp", width: 1920, height: 1080, alt: "نظرة عامة على سيرفر فاتورجي: مسارات الـ API الحقيقية وترخيص موقّع ومسار الاشتراك" },
         action: "اطلب عرضًا",
       },
       {
@@ -512,7 +536,14 @@ const ar: Content = {
         body: "كاشير بلا إنترنت سلّمته لمكتبة أدوات: المبيعات والمشتريات والمرتجعات والمصروفات ودرج النقدية وتقارير اليوم.",
         stack: ["Flutter", "SQLite", "Thermal printing", "Inno Setup"],
         tone: "amber",
-        visual: { type: "shot", src: "/work/library-1.webp", width: 1266, height: 683, alt: "شاشة البيع في كاشير المكتبة: سلة وخصم وإجمالي" },
+        visual: {
+          type: "screens",
+          label: "شاشات كاشير المكتبة",
+          list: [
+            { name: "نظرة عامة", src: "/showcase/library.webp", width: 1920, height: 1080, alt: "نظرة عامة على كاشير المكتبة مبنية على شاشة البيع الحقيقية" },
+            { name: "البيع", src: "/work/library-1.webp", width: 1266, height: 683, alt: "شاشة البيع في كاشير المكتبة: سلة وخصم وإجمالي" },
+          ],
+        },
         action: "اطلب عرضًا",
       },
     ],
@@ -674,14 +705,23 @@ const ar: Content = {
     title: { plain: "أعمال", accent: "أخرى" },
     view: "شاهد الكود",
     list: [
-      { title: "قبلة", shape: "compass", tag: "Flutter", body: "قرآن وحديث ومواقيت صلاة وأذكار وراديو، بالعربية والإنجليزية.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "تطبيق قبلة: مواقيت الصلاة وأذكار الصباح والمساء" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "تطبيق قبلة: البحث في قائمة السور" }] },
-      { title: "Movies", shape: "clapper", tag: "فريق", body: "ابحث عن الأفلام وشاهد إعلاناتها واحفظ قائمتك في حسابك. بالعربية والإنجليزية. بناه فريق من أربعة.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "تطبيق Movies: الشاشة الرئيسية بأحدث الأفلام وصف للكوميديا" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "تطبيق Movies: الحساب وفيه خمسة أفلام في القائمة و13 في السجل" }] },
-      { title: "تطبيق الأخبار", shape: "news", tag: "Flutter", body: "أخبار حسب القسم، ومصادر كل قسم في تبويبات، وبحث يحمّل أخبارًا أكثر مع التمرير. بالوضع الفاتح والداكن، بالعربية والإنجليزية.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "تطبيق الأخبار: الشاشة الرئيسية بأقسام العام والأعمال والرياضة" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "تطبيق الأخبار: أخبار الترفيه من المصدر المختار" }] },
-      { title: "Evently", shape: "calendar", tag: "Flutter", body: "أضف أحداثك بالتاريخ والوقت والنوع، وابحث فيها واحفظ المفضّل منها. بالعربية والإنجليزية، فاتح وداكن، مع الدخول بحساب Google.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "تطبيق Evently: الأحداث المفضّلة بالعربية، معرض وورشة واجتماع" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "تطبيق Evently: الشاشة الأولى لاختيار اللغة والمظهر" }] },
+      { title: "قبلة", shape: "compass", tag: "Flutter", cover: { src: "/showcase/qiblaa.webp", width: 1920, height: 1080, alt: "نظرة عامة على قبلة: السور مع البحث والأحاديث والسبحة والراديو والأذكار" }, body: "قرآن وحديث ومواقيت صلاة وأذكار وراديو، بالعربية والإنجليزية.", href: gh("qiblaa"), shots: [{ src: "/apps/qiblaa-1.webp", width: 286, height: 600, alt: "تطبيق قبلة: مواقيت الصلاة وأذكار الصباح والمساء" }, { src: "/apps/qiblaa-2.webp", width: 286, height: 600, alt: "تطبيق قبلة: البحث في قائمة السور" }] },
+      { title: "Movies", shape: "clapper", tag: "فريق", cover: { src: "/showcase/movies.webp", width: 1920, height: 1080, alt: "نظرة عامة على Movies: الرئيسية بالأفلام حسب النوع وصفحة فيلم بالتريلر والممثلين وقائمة المشاهدة" }, body: "ابحث عن الأفلام وشاهد إعلاناتها واحفظ قائمتك في حسابك. بالعربية والإنجليزية. بناه فريق من أربعة.", href: gh("movies"), shots: [{ src: "/apps/movies-1.webp", width: 426, height: 894, alt: "تطبيق Movies: الشاشة الرئيسية بأحدث الأفلام وصف للكوميديا" }, { src: "/apps/movies-2.webp", width: 426, height: 894, alt: "تطبيق Movies: الحساب وفيه خمسة أفلام في القائمة و13 في السجل" }] },
+      { title: "تطبيق الأخبار", shape: "news", tag: "Flutter", cover: { src: "/showcase/news.webp", width: 1920, height: 1080, alt: "نظرة عامة على تطبيق الأخبار: الأقسام والمصادر في تبويبات والبحث" }, body: "أخبار حسب القسم، ومصادر كل قسم في تبويبات، وبحث يحمّل أخبارًا أكثر مع التمرير. بالوضع الفاتح والداكن، بالعربية والإنجليزية.", href: gh("news"), shots: [{ src: "/apps/news-1.webp", width: 426, height: 894, alt: "تطبيق الأخبار: الشاشة الرئيسية بأقسام العام والأعمال والرياضة" }, { src: "/apps/news-2.webp", width: 426, height: 894, alt: "تطبيق الأخبار: أخبار الترفيه من المصدر المختار" }] },
+      { title: "Evently", shape: "calendar", tag: "Flutter", cover: { src: "/showcase/momento.webp", width: 1920, height: 1080, alt: "نظرة عامة على Evently: شاشات البداية واختيار اللغة والثيم وشاشة الأحداث" }, body: "أضف أحداثك بالتاريخ والوقت والنوع، وابحث فيها واحفظ المفضّل منها. بالعربية والإنجليزية، فاتح وداكن، مع الدخول بحساب Google.", shots: [{ src: "/apps/evently-1.webp", width: 426, height: 894, alt: "تطبيق Evently: الأحداث المفضّلة بالعربية، معرض وورشة واجتماع" }, { src: "/apps/evently-2.webp", width: 426, height: 894, alt: "تطبيق Evently: الشاشة الأولى لاختيار اللغة والمظهر" }] },
       { title: "متجر HumaVolve", shape: "bag", tag: "تدريب", body: "تطبيق متجر من تدريب لمدة أسبوع، مبني على مشروع البداية من المدرّب. تظهر المنتجات تباعًا مع التمرير، والرابط المشارَك يفتح المنتج نفسه.", href: gh("Ecommerce-Huma-volve"), shots: [{ src: "/apps/shop-1.webp", width: 426, height: 894, alt: "متجر HumaVolve: المنتجات حسب القسم مع البحث" }, { src: "/apps/shop-2.webp", width: 426, height: 894, alt: "متجر HumaVolve: صفحة تيشيرت بالألوان والمقاسات وزر الإضافة إلى السلة" }] },
-      { title: "تطبيق تسوّق", shape: "cart", tag: "Flutter", body: "بحث وسلة ومفضّلة ودفع وطلبات على API حقيقي، مع اختبارات للوحدات والواجهات.", href: gh("e_commerce_app") },
-      { title: "API لإدارة المهام", shape: "checklist", tag: "خلفية", body: "واجهة REST بـ Spring Boot 3 و JWT، يرى فيها كل مستخدم مهامه فقط. لها اختبارات وتعمل على Docker.", href: gh("task-manager-jwt-api") },
-      { title: "المجموعة الشمسية 3D", shape: "planet", tag: "3D", body: "لفّ الكواكب واستكشفها كمجسّمات ثلاثية الأبعاد.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "تطبيق المجموعة الشمسية: كوكب عطارد كمجسّم ثلاثي الأبعاد" }] },
+      { title: "تطبيق تسوّق", shape: "cart", tag: "Flutter", cover: { src: "/showcase/ecommerce.webp", width: 1920, height: 1080, alt: "نظرة عامة على تطبيق التسوّق بأقسام ومنتجات حقيقية من الـ API" }, body: "بحث وسلة ومفضّلة ودفع وطلبات على API حقيقي، مع اختبارات للوحدات والواجهات.", href: gh("e_commerce_app") },
+      { title: "API لإدارة المهام", shape: "checklist", tag: "خلفية", cover: { src: "/showcase/taskapi.webp", width: 1920, height: 1080, alt: "نظرة عامة على API إدارة المهام: المسارات وتسجيل الدخول بـ JWT وخطوات الـ CI" }, body: "واجهة REST بـ Spring Boot 3 و JWT، يرى فيها كل مستخدم مهامه فقط. لها اختبارات وتعمل على Docker.", href: gh("task-manager-jwt-api") },
+      { title: "المجموعة الشمسية 3D", shape: "planet", tag: "3D", cover: { src: "/showcase/solar.webp", width: 1920, height: 1080, alt: "نظرة عامة على المجموعة الشمسية: كوكب بنموذج 3D ومعلوماته" }, body: "لفّ الكواكب واستكشفها كمجسّمات ثلاثية الأبعاد.", href: gh("Solar_System_3D"), shots: [{ src: "/apps/solar-1.webp", width: 274, height: 600, alt: "تطبيق المجموعة الشمسية: كوكب عطارد كمجسّم ثلاثي الأبعاد" }] },
+      { title: "إسلامي", shape: "compass", tag: "Flutter", body: "النسخة الأولى من التطبيق الإسلامي: 114 سورة والأحاديث وسبحة، بالوضع الفاتح والداكن، بالعربية والإنجليزية.", href: gh("islami"), cover: { src: "/showcase/islami.webp", width: 1920, height: 1080, alt: "نظرة عامة على إسلامي: القرآن والأحاديث والسبحة" } },
+      { title: "أخبار اليوم", shape: "news", tag: "Flutter", body: "أول تطبيق أخبار، من تصميم Figma: ستة أقسام، وآخر الأخبار بمصدرها ووقتها، وبحث.", href: gh("today_news_app"), cover: { src: "/showcase/todaynews.webp", width: 1920, height: 1080, alt: "نظرة عامة على أخبار اليوم: كروت الأقسام وآخر الأخبار" } },
+      { title: "امتحان أونلاين", shape: "checklist", tag: "Flutter", body: "عشرة أسئلة اختيار من متعدد لكل امتحان من Open Trivia API، وأربع مواد، ونتيجة نجاح أو رسوب، والامتحانات السابقة محفوظة على الهاتف.", href: gh("online_exam_app"), cover: { src: "/showcase/exam.webp", width: 1920, height: 1080, alt: "نظرة عامة على امتحان أونلاين: سؤال والنتيجة وسجل الامتحانات" } },
+      { title: "ToDo", shape: "checklist", tag: "Firebase", body: "تطبيق مهام على Firebase: شريط تواريخ، وشاشة تحفظ المهمة الجديدة في Firestore، واسحب المهمة لحذفها أو مشاركتها.", href: gh("todo"), cover: { src: "/showcase/todo.webp", width: 1920, height: 1080, alt: "نظرة عامة على ToDo: شريط التواريخ وشاشة إضافة مهمة ومهمة مسحوبة" } },
+      { title: "Talker", shape: "devices", tag: "واجهات", body: "شاشة محادثة بأسلوب تطبيقات المراسلة، مبنية من أجزاء صغيرة تتكرر.", href: gh("talker"), cover: { src: "/showcase/talker.webp", width: 1920, height: 1080, alt: "نظرة عامة على Talker: شاشة محادثة برسائل نصية وصورة" } },
+      { title: "محوّل العملات", shape: "chart", tag: "تدريب", body: "من الريال السعودي إلى الدولار والعكس بسعر ثابت، بتصميم Material 3.", href: gh("currency_converter"), cover: { src: "/showcase/currency.webp", width: 1920, height: 1080, alt: "نظرة عامة على محوّل العملات: خانتا الريال والدولار والنتيجة" } },
+      { title: "آلة حاسبة", shape: "till", tag: "تدريب", body: "جمع وطرح وضرب وقسمة، مبنية من زر واحد يتكرر.", href: gh("-Flutter-Calculator-App-Clean-Modular-UI"), cover: { src: "/showcase/calculator.webp", width: 1920, height: 1080, alt: "نظرة عامة على الآلة الحاسبة: الشاشة والأزرار" } },
+      { title: "لعبة XO", shape: "gears", tag: "تدريب", body: "لاعبان بالأسماء، وتمييز الدور، وعشر نقاط لكل فوز، والتعادل.", href: gh("-XO-Game-with-Login-Scoring-Flutter-Dart"), cover: { src: "/showcase/xo.webp", width: 1920, height: 1080, alt: "نظرة عامة على لعبة XO: أسماء اللاعبين واللوحة والنقاط" } },
+      { title: "عارض الصور", shape: "devices", tag: "تدريب", body: "تسع صور بزرّي التالي والسابق، وتلف من الأول.", href: gh("ViewScroller"), cover: { src: "/showcase/viewscroller.webp", width: 1920, height: 1080, alt: "نظرة عامة على عارض الصور: صورة بزرّي التالي والسابق" } },
     ],
   },
   learning: {

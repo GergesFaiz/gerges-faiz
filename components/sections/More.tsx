@@ -39,6 +39,7 @@ export function More({ t, newTab }: { t: Content["more"]; newTab: string }) {
                     </a>
                   )}
                 </div>
+                {b.cover && <Image className="answer__cover" src={b.cover.src} width={b.cover.width} height={b.cover.height} alt={b.cover.alt} quality={85} sizes="(max-width: 900px) 100vw, 56vw" />}
                 {b.shots && (
                   <div className="phones">
                     {b.shots.map((s) => (

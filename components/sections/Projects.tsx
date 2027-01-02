@@ -3,6 +3,7 @@ import { Line } from "@/components/Icon";
 import { Split } from "@/components/Split";
 import { AccessPanel } from "@/components/visuals/AccessPanel";
 import { FiguresPanel } from "@/components/visuals/FiguresPanel";
+import { Pair } from "@/components/visuals/Pair";
 import { Screens } from "@/components/visuals/Screens";
 import type { Content, Project } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
@@ -66,9 +67,11 @@ export function Projects({ t }: { t: Content }) {
   );
 }
 
-function Visual({ project: { visual }, t }: { project: Project; t: Content }) {
-  if (visual.type === "figures") return <FiguresPanel t={t.timsah} />;
-  if (visual.type === "access") return <AccessPanel t={t.access} />;
+function Visual({ project: { visual, cover }, t }: { project: Project; t: Content }) {
+  if (visual.type === "figures" || visual.type === "access") {
+    const panel = visual.type === "figures" ? <FiguresPanel t={t.timsah} /> : <AccessPanel t={t.access} />;
+    return cover ? <Pair cover={cover}>{panel}</Pair> : panel;
+  }
   if (visual.type === "screens") return <Screens label={visual.label} list={visual.list} />;
   return (
     <div className="project__shot" data-shift>
