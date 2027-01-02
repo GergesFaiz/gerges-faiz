@@ -5,9 +5,9 @@
 .board__bar p { margin-inline-start: 12px; font-size: 13px; color: var(--ink-3); }
 
 .board__body { display: grid; grid-template-columns: 172px 1fr; }
-.board__modules { padding: 20px 16px; border-inline-end: 1px solid var(--hair); }
-.board__modules li { padding: 5px 10px; font-size: 13px; color: var(--ink-2); border-radius: 9px; }
-.board__modules ul { margin-block-start: 8px; }
+.board__modules { padding: 16px 14px; border-inline-end: 1px solid var(--hair); }
+.board__modules li { padding: 2px 10px; font-size: 12px; line-height: 1.45; color: var(--ink-2); border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board__modules ul { margin-block-start: 6px; }
 .board__modules li:first-child { background: rgb(var(--tone) / 0.16); color: var(--ink); }
 .board__main { padding: 20px calc(4% + 20px) 20px 20px; }
 [dir="rtl"] .board__main { padding: 20px 20px 20px calc(4% + 20px); }
